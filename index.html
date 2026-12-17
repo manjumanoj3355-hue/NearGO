@@ -1,1 +1,211 @@
+eamea<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#70252c">
+<title>Manojtrip — Find your somewhere</title>
+<style>
+:root{
+  --red: #6B3FA0;
+  --red2: #8B5FC7;
+  --beige: #F4EEFF;
+  --paper: #FAF7FF;
+  --ink: #241B2D;
+  --muted: #756A80;
+  --line: #DED3EC;
+  --shadow: 0 22px 55px #6B3FA020;
+}
 
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1180px,calc(100% - 44px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #70252c20;position:sticky;top:0;background:#f5efe4eF;backdrop-filter:blur(14px);z-index:20}
+.logo{font-family:Georgia,serif;font-size:29px;font-weight:bold;letter-spacing:-1.4px;color:var(--red)}.logo span{color:#b28d68}
+.navlinks{display:flex;gap:28px;color:#765e56;font-size:13px;font-weight:650}.navright{display:flex;align-items:center;gap:12px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:10px 15px;color:var(--red);font-size:12px;font-weight:700;background:transparent;cursor:pointer}.pill.dark{background:var(--red);color:var(--beige);border-color:var(--red)}
+.hero{padding:72px 0 58px;position:relative;perspective:1200px}.eyebrow{color:var(--red2);font-size:11px;letter-spacing:2.5px;font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--red2)}
+.hero-grid{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:38px}.hero h1{font:clamp(54px,7vw,94px)/.94 Georgia,serif;letter-spacing:-4px;color:var(--red);margin:22px 0}.hero h1 em{font-weight:400;color:#a47d5c}.hero p{max-width:440px;color:var(--muted);line-height:1.8;font-size:15px}
+.searchbox{display:flex;align-items:center;gap:10px;background:#fffaf2;padding:9px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);max-width:510px;margin-top:28px}.searchbox input{min-width:0;flex:1;border:0;outline:0;background:transparent;padding:12px;color:var(--ink);font-size:13px}.searchbox button,.primary{border:0;border-radius:11px;background:var(--red);color:var(--beige);font-weight:750;padding:14px 18px;cursor:pointer;transition:.25s}.searchbox button:hover,.primary:hover{background:#4d1a20;transform:translateY(-2px)}
+.locationline{font-size:11px;color:#8a766c;margin-top:14px;display:flex;gap:8px;align-items:center}.dot{width:7px;height:7px;border-radius:50%;background:#79946e;box-shadow:0 0 0 4px #79946e22}
+.visual{height:490px;position:relative;transform-style:preserve-3d}.hero-photo{position:absolute;inset:0 20px 22px 40px;border-radius:48% 48% 20px 20px;overflow:hidden;box-shadow:0 35px 70px #4c252b33;transform:rotateY(-7deg) rotateX(2deg);background:liManojtrip-gradient(160deg,#9d8d6e,#475c4c)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.72) sepia(.14)}.photo-shade{position:absolute;inset:0;background:liManojtrip-gradient(0deg,#2617199c,transparent 58%)}
+.photo-caption{position:absolute;bottom:28px;left:30px;color:#fff8eb}.photo-caption small{letter-spacing:2px;text-transform:uppercase;font-size:9px}.photo-caption strong{display:block;font:30px Georgia,serif;margin-top:5px}
+.float-card{position:absolute;background:#fffaf1;border:1px solid #fff;border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);transform:translateZ(55px);animation:float 5s ease-in-out infinite}.float-card.one{top:60px;right:-4px}.float-card.two{bottom:3px;left:0;animation-delay:-2s}.float-card b{display:block;font:20px Georgia;color:var(--red)}.float-card span{font-size:10px;color:var(--muted)}
+@keyframes float{50%{transform:translateY(-10px) translateZ(55px)}}.section{padding:62px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}.section-head h2{font:clamp(34px,4vw,49px)/1 Georgia,serif;color:var(--red);letter-spacing:-1.8px;margin:10px 0}.section-head p{color:var(--muted);font-size:13px;margin:0}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.cat{border:1px solid var(--line);background:#eee4d4;border-radius:18px;padding:18px 10px;text-align:center;cursor:pointer;transition:.35s;transform-style:preserve-3d;box-shadow:0 7px 0 #d8c9b4}.cat:hover,.cat.active{background:var(--red);color:var(--beige);transform:translateY(-8px) rotateX(7deg);box-shadow:0 15px 25px #70252c25}.cat .emoji{font-size:31px;display:block;margin-bottom:11px;filter:drop-shadow(3px 5px 2px #3e272533);transform:translateZ(22px)}.cat b{font-size:11px;letter-spacing:.2px}
+.Manojtripby{background:#e9dfcf;border-block:1px solid var(--line)}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid #cdbda6;color:#725d52;border-radius:25px;padding:9px 14px;font-size:11px;background:transparent;cursor:pointer}.filter.active{background:var(--red);color:var(--beige);border-color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.place{background:#fbf7ef;border:1px solid #dfd2bf;border-radius:19px;overflow:hidden;box-shadow:0 10px 30px #4b302012;transition:.35s;transform-style:preserve-3d}.place:hover{transform:translateY(-8px) rotateX(1deg);box-shadow:0 22px 40px #4b302025}.place-img{height:205px;position:relative;overflow:hidden;background:#d3c4ad}.place-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s;filter:saturate(.78)}.place:hover .place-img img{transform:scale(1.07)}.tag{position:absolute;top:13px;left:13px;background:#f5efe4eF;color:var(--red);border-radius:20px;padding:7px 10px;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}.place-body{padding:17px}.place-title{display:flex;justify-content:space-between;gap:10px;align-items:start}.place h3{font:23px Georgia,serif;color:var(--red);margin:0}.rating{font-size:11px;color:#97764e;white-space:nowrap}.place p{font-size:11px;line-height:1.6;color:var(--muted);margin:10px 0 15px}.place-foot{border-top:1px solid #e6dccd;padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#806d63}.place-foot a{font-weight:800;color:var(--red)}
+.empty{grid-column:1/-1;padding:40px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted);line-height:1.8}
+.banner{background:var(--red);color:var(--beige);border-radius:25px;padding:40px;display:flex;align-items:center;justify-content:space-between;gap:25px;overflow:hidden;position:relative}.banner:after{content:"NG";position:absolute;right:22%;font:190px Georgia;color:#ffffff0c;top:-65px}.banner h2{font:38px Georgia;margin:0 0 8px;position:relative}.banner p{font-size:12px;color:#e4d2bd;position:relative}.banner button{background:var(--beige);color:var(--red);z-index:1}
+footer{padding:35px 0 45px;color:#927e70;font-size:11px;display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:60px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#321d1e;color:#fff1dc;padding:12px 18px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.3s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr}.visual{height:390px;max-width:600px;width:100%;margin:auto}.categories{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1180px)}nav{height:65px}.hero{padding:48px 0 35px}.hero h1{letter-spacing:-2px}.visual{height:310px}.hero-photo{inset:0 8px 18px 20px}.float-card.one{right:-4px;top:30px}.categories{gap:9px}.cat{padding:14px 5px}.cat .emoji{font-size:26px}.cards{grid-template-columns:1fr}.section{padding:45px 0}.section-head{align-items:start;gap:12px;flex-direction:column}.banner{padding:28px;display:block}.banner button{margin-top:14px}footer{gap:15px;flex-direction:column}}
+.place-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: #f5efe4;
+  padding: 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 600px;
+  position: relative;
+  text-align: center;
+}
+
+.modal-content img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.modal-close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  cursor: pointer;
+  font-size: 22px;
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="logo" href="#">Manojtrip</a> <div="navlinks"><a href="#categories">Categories</a><a href="#Manojtripby">Explore Manojtripby</a><a href="#about">About</a></div><div class="navright"><button class="pill" id="navLocation">⌖ Use my location</button><button class="pill dark" onclick="document.querySelector('#Manojtripby').scrollIntoView()">Explore</button></div></div></nav>
+<main>
+<section class="hero wrap">
+ <div class="hero-grid">
+  <div><div class="eyebrow">YOUR CITY, RE-DISCOVERED</div><h1>Find your<br><em>somewhere.</em></h1><p>Little escapes, local favourites and new experiences — all closer than you think. Tell us where you are, and let the exploring begin.</p>
+   <div class="searchbox"><span style="padding-left:10px;color:#8a6e5d">⌕</span><input id="placeSearch" placeholder="Search places, cafés, parks..."><button id="searchBtn">Discover →</button></div>
+   <div class="locationline"><i class="dot"></i><span id="locationStatus">Discover places around your current location</span></div>
+  </div>
+  <div class="visual" id="heroVisual"><div class="hero-photo"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85" alt="Mountain lake landscape"><div class="photo-shade"></div><div class="photo-caption"><small>TAKE THE SCENIC ROUTE</small><strong>Somewhere beautiful awaits.</strong></div></div><div class="float-card one"><b>Manojtrip you</b><span>New places to find</span></div><div class="float-card two"><b>Go a little further.</b><span>Make today memorable</span></div></div>
+ </div>
+</section>
+<section class="section wrap reveal" id="categories"><div class="section-head"><div><div class="eyebrow">PICK YOUR MOOD</div><h2>What are you in<br>the mood for?</h2><p>Choose a category and find your next favourite spot.</p></div></div>
+ <div class="categories">
+  <button class="cat active" data-cat="All"><span class="emoji">🧭</span><b>Everything</b></button>
+  <button class="cat" data-cat="Tourist"><span class="emoji">🏞️</span><b>Getaways</b></button>
+  <button class="cat" data-cat="Restaurant"><span class="emoji">🍽️</span><b>Restaurants</b></button>
+  <button class="cat" data-cat="Hotel"><span class="emoji">🛎️</span><b>Hotels</b></button>
+  <button class="cat" data-cat="Shopping"><span class="emoji">🛍️</span><b>Shopping</b></button>
+  <button class="cat" data-cat="Activity"><span class="emoji">🎡</span><b>Activities</b></button>
+ </div>
+</section>
+<section class="section Manojtripby reveal" id="Manojtripby"><div class="wrap">
+ <div class="section-head"><div><div class="eyebrow">THE NEIGHBOURHOOD EDIT</div><h2>Close to you.</h2><p id="resultSubtitle">A handpicked preview of places worth stepping out for.</p></div><button class="pill" id="locateBtn">⌖ Find Manojtrip me</button></div>
+ <div class="filters" style="margin-bottom:24px"><button class="filter active" data-radius="5">Within 5 km</button><button class="filter" data-radius="10">Within 10 km</button><button class="filter" data-radius="25">Within 25 km</button><button class="filter" data-radius="50">Within 50 km</button></div>
+ <div class="cards" id="placeCards"></div>
+</div></section>
+<section class="section wrap reveal" id="about"><div class="banner"><div><h2>Make a little room<br>for the unexpected.</h2><p>Good places. Close by. Your next story starts here.</p></div><button class="primary" id="bannerLocation">Discover around me ↗</button></div></section>
+</main>
+<footer class="wrap"><span class="logo" style="font-size:23px">Manojtrip</span></span><span>Discover more. Go Manojtripby. © 2026 Manojtrip</span><span>Made for curious explorers.</span></footer>
+<div class="toast" id="toast"></div>
+<script>
+const demoPlaces=[
+ {name:"Lalbagh Botanical Garden",cat:"Tourist",city:"Bengaluru",lat:12.9507,lon:77.5848,dist:4.2,rating:"4.4",desc:"A leafy city escape with glasshouse charm and peaceful walking paths.",img:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"},
+ {name:"Nandi Hills",cat:"Tourist",city:"Bengaluru",lat:13.3702,lon:77.6835,dist:38,rating:"4.5",desc:"Catch the clouds, sunrise views and winding hill roads.",img:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"},
+ {name:"The Garden Café",cat:"Restaurant",city:"Bengaluru",lat:12.9716,lon:77.5946,dist:2.1,rating:"4.6",desc:"A relaxed café mood for slow brunches and long conversations.",img:"https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80"},
+ {name:"The Leela Palace",cat:"Hotel",city:"Bengaluru",lat:12.9604,lon:77.6486,dist:6.8,rating:"4.7",desc:"A luxurious stay with grand architecture and lush courtyards.",img:"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"},
+ {name:"UB City",cat:"Shopping",city:"Bengaluru",lat:12.9719,lon:77.6011,dist:3.3,rating:"4.5",desc:"An upscale city destination for shopping, dining and people-watching.",img:"https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=900&q=80"},
+ {name:"Wonderla Bengaluru",cat:"Activity",city:"Bengaluru",lat:12.8342,lon:77.4010,dist:27,rating:"4.3",desc:"A full day of rides, water attractions and high-energy fun.",img:"https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=900&q=80"}
+];
+let userPos=null,activeCat="All",radius=5,query="";
+const $=s=>document.querySelector(s);
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}
+function km(a,b,c,d){const r=Math.PI/180,dl=(c-a)*r,dn=(d-b)*r;const x=Math.sin(dl/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dn/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
+ 
+function render(){
+  const matches = demoPlaces
+    .map(p => ({
+      ...p,
+      actual: userPos
+        ? km(userPos.lat, userPos.lon, p.lat, p.lon)
+        : p.dist
+    }))
+    .filter(p =>
+      (activeCat === "All" || p.cat === activeCat) &&
+      (!query || (p.name + " " + p.cat + " " + p.desc).toLowerCase().includes(query))
+    )
+    .sort((a, b) => a.actual - b.actual);
+
+  const nearby = matches.filter(p => p.actual <= radius);
+  const showingSuggestions = nearby.length === 0 && matches.length > 0;
+  const list = nearby.length ? nearby : matches;
+
+  $("#resultSubtitle").textContent = showingSuggestions
+    ? "No demo places nearby. Showing popular sample suggestions instead."
+    : userPos
+      ? `Showing demo places within ${radius} km of your location.`
+      : "A handpicked Bengaluru demo preview.";
+
+  $("#placeCards").innerHTML = list.length
+    ? list.map(p => `
+      <article class="place" onclick="openPlace('${p.name}')">
+        <div class="place-img">
+          <img src="${p.img}" alt="${p.name}" loading="lazy">
+          <span class="tag">${p.cat}</span>
+        </div>
+        <div class="place-body">
+          <div class="place-title">
+            <h3>${p.name}</h3>
+            <span class="rating">★ ${p.rating}</span>
+          </div>
+          <p>${p.desc}</p>
+          <div class="place-foot">
+            <span>${showingSuggestions ? "Demo suggestion · Not nearby" : "⌖ " + p.actual.toFixed(1) + " km away"}</span>
+            <a target="_blank" rel="noopener"
+              href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + " " + p.city)}">
+              GET DIRECTIONS ↗
+            </a>
+          </div>
+        </div>
+      </article>
+    `).join("")
+    : `<div class="empty">No demo places match your search. Try another category or search.</div>`;
+}
+
+function locate(){if(!navigator.geolocation){toast("Location is not supported by this browser.");return}$("#locationStatus").textContent="Requesting your location…";navigator.geolocation.getCurrentPosition(pos=>{userPos={lat:pos.coords.latitude,lon:pos.coords.longitude};$("#locationStatus").textContent=`Location enabled · ${userPos.lat.toFixed(3)}, ${userPos.lon.toFixed(3)}`;toast("Location found. Distances updated.");render()},err=>{let msg=err.code===1?"Location permission was denied. You can allow it in browser settings.":"Could not get your location. Try again.";$("#locationStatus").textContent=msg;toast(msg)},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})}
+$("#navLocation").onclick=locate;$("#locateBtn").onclick=locate;$("#bannerLocation").onclick=locate;
+document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeCat=b.dataset.cat;render();document.querySelector("#Manojtripby").scrollIntoView({behavior:"smooth"})});
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");radius=+b.dataset.radius;render()});
+function search(){query=$("#placeSearch").value.trim().toLowerCase();render();$("#Manojtripby").scrollIntoView({behavior:"smooth"})}
+$("#searchBtn").onclick=search;$("#placeSearch").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+const visual=$("#heroVisual");visual.addEventListener("mousemove",e=>{if(innerWidth<850)return;const r=visual.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;visual.querySelector(".hero-photo").style.transform=`rotateY(${-7+x*8}deg) rotateX(${2-y*5}deg)`});visual.addEventListener("mouseleave",()=>visual.querySelector(".hero-photo").style.transform="rotateY(-7deg) rotateX(2deg)");
+render();
+function openPlace(name) {
+  const place = demoPlaces.find(p => p.name === name);
+  if (!place) return;
+
+  document.getElementById("modalTitle").textContent = place.name;
+  document.getElementById("modalImage").src = place.img;
+  document.getElementById("modalDescription").textContent = place.desc;
+  document.getElementById("placeModal").style.display = "flex";
+}
+
+function closePlace() {
+  document.getElementById("placeModal").style.display = "none";
+}
+</script>
+<div id="placeModal" class="place-modal">
+  <div class="modal-content">
+    <button onclick="closePlace()" class="modal-close">✕</button>
+    <h2 id="modalTitle">Place Name</h2>
+
+    <div class="gallery-3d">
+      <img id="modalImage" src="" alt="Place image">
+    </div>
+
+    <p id="modalDescription"></p>
+    <p>Explore this place on Manojtrip!</p>
+  </div>
+</div>
+</body></html>
